@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevOps GCP Lab</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background: #f4f4f4;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🚀 DevOps GCP Auto Scaling Lab</h1>
+
+  <div class="card">
+    <h3>Instance Info</h3>
+    <p id="hostname"></p>
+    <p id="ips"></p>
+    <button onclick="loadInfo()">Refresh Info</button>
+  </div>
+
+  <div class="card">
+    <h3>API Calls</h3>
+    <button onclick="callAPI('/api/payment')">Payment</button>
+    <button onclick="callAPI('/api/register')">Register</button>
+    <button onclick="callAPI('/api/order')">Order</button>
+    <button onclick="callAPI('/api/user')">User</button>
+
+    <p id="result"></p>
+  </div>
+
+<script>
+async function loadInfo() {
+  const res = await fetch('/api/info');
+  const data = await res.json();
+
+  document.getElementById('hostname').innerText = "Hostname: " + data.hostname;
+  document.getElementById('ips').innerText = "IPs: " + data.ips.join(', ');
+}
+
+async function callAPI(endpoint) {
+  const res = await fetch(endpoint);
+  const data = await res.json();
+
+  document.getElementById('result').innerText = data.message;
+}
+
+// Auto load
+loadInfo();
+</script>
+
+</body>
+</html>
